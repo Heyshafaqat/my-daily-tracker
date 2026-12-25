@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mountain">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0F14" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>My Daily Tracker</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-tab="home" data-theme="mountain">
+  <div class="app-wallpaper" aria-hidden="true"></div>
+  <div class="app-wallpaper-scrim" aria-hidden="true"></div>
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <h1>My Daily Tracker</h1>
+        <span id="offline-badge" class="badge-offline hidden">Offline</span>
+      </div>
+      <div class="header-actions">
+        <button id="btn-header-profile" class="btn-avatar-mini" type="button" aria-label="Open Profile" title="Profile">ME</button>
+        <button id="btn-theme-toggle" class="ios-icon-btn" type="button" aria-label="Switch theme" title="Themes">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+            <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+          </svg>
+        </button>
+        <button id="btn-settings" class="ios-icon-btn" type="button" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <circle cx="9" cy="7" r="2.2" fill="currentColor"></circle>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+            <circle cx="15" cy="17" r="2.2" fill="currentColor"></circle>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="date-bar">
+      <button id="btn-prev-day" class="btn-date-nav" type="button" aria-label="Previous day"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+      <div class="date-center">
+        <label class="date-picker-label">
+          <span id="date-display">Today</span>
+          <input type="date" id="date-input" class="date-native-input" aria-label="Select date">
+        </label>
+        <button id="btn-today" class="btn-today" type="button">Today</button>
+      </div>
+      <button id="btn-next-day" class="btn-date-nav" type="button" aria-label="Next day"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 0: HOME -->
+    <section id="tab-home" class="tab-panel" aria-label="Home">
+      <div class="home-hero">
+        <div class="home-hero-content">
+          <div>
+            <div id="home-hero-title" class="home-hero-title">Today</div>
+            <div id="home-hero-date" class="home-hero-date"></div>
+            <div id="home-hero-status" class="home-hero-status">
+              <span class="status-dot"></span>
+              <span id="home-hero-status-text">0 of 4 workouts</span>
+            </div>
+          </div>
+          <div class="home-hero-actions">
+            <button id="btn-home-theme" class="ios-icon-btn" type="button" aria-label="Switch theme" title="Themes">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path>
+              </svg>
+            </button>
+            <button id="btn-home-settings" class="ios-icon-btn" type="button" aria-label="Settings" title="Settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <circle cx="9" cy="7" r="2.2" fill="currentColor"></circle>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+                <circle cx="15" cy="17" r="2.2" fill="currentColor"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="home-bento-grid" class="home-bento-grid"></div>
+      <div id="home-expense-strip" class="home-expense-strip" role="button" tabindex="0"></div>
+      <div class="swipe-hint">Swipe left or right to switch screens</div>
+    </section>
+
+    <!-- TAB 1: DIET -->
+    <section id="tab-diet" class="tab-panel hidden" aria-label="Diet">
+      <div id="diet-totals-card" class="card"></div>
+
+      <!-- INSTANT SMART LOG -->
+      <div class="card card-composer">
+        <div class="card-header-row">
+          <h2>Quick Log</h2>
+          <button id="btn-open-add-food" class="btn btn-soft btn-sm" type="button">Browse All</button>
+        </div>
+
+        <form id="smart-food-form" class="mt-8">
+          <div class="composer-row">
+            <select id="smart-meal-select" class="input composer-meal" aria-label="Meal">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+            <input id="smart-food-input" class="input composer-input" type="text" placeholder="Type e.g. 4 eggs, 2 roti, 150g chicken..." autocomplete="off">
+            <button id="btn-smart-log" class="btn btn-primary composer-btn" type="submit">Log</button>
+          </div>
+          <div id="smart-food-preview" class="smart-preview hidden"></div>
+        </form>
+
+        <div class="quick-snacks-label">One-tap favorites</div>
+        <div id="quick-snacks-bar" class="chip-row"></div>
+
+        <div class="action-row-wrap">
+          <button id="btn-repeat-yesterday" class="btn btn-outline btn-sm" type="button">Repeat Yesterday Meal</button>
+          <button id="btn-open-custom-food" class="btn btn-outline btn-sm" type="button">+ Custom Food</button>
+        </div>
+      </div>
+
+      <div id="diet-meals-container"></div>
+
+      <div id="water-card" class="card"></div>
+
+      <div id="diet-summary-card" class="card"></div>
+    </section>
+
+    <!-- TAB 2: EXERCISE -->
+    <section id="tab-exercise" class="tab-panel hidden" aria-label="Exercise">
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Workout</h2>
+          <div class="inline-actions">
+            <button id="btn-load-template" class="btn btn-outline btn-sm" type="button">Templates</button>
+            <button id="btn-save-template" class="btn btn-outline btn-sm" type="button">Save Day</button>
+          </div>
+        </div>
+        <label class="field-label mt-8" for="workout-type-select">Workout Type</label>
+        <div class="row-2">
+          <select id="workout-type-select" class="input">
+            <option value="Push">Push</option>
+            <option value="Pull">Pull</option>
+            <option value="Legs">Legs</option>
+            <option value="Upper">Upper</option>
+            <option value="Lower">Lower</option>
+            <option value="Full Body">Full Body</option>
+            <option value="Arms">Arms</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Walk">Walk</option>
+            <option value="Rest">Rest</option>
+            <option value="Custom">Custom</option>
+          </select>
+          <button id="btn-open-add-exercise" class="btn btn-primary" type="button">+ Add Exercise</button>
+        </div>
+        <div id="custom-workout-type-wrap" class="hidden mt-8">
+          <input id="custom-workout-type-input" class="input" type="text" placeholder="Enter custom workout name">
+        </div>
+        <div class="mt-8">
+          <input id="workout-day-note" class="input" type="text" placeholder="Workout note (energy, pain, form, machine setting...)">
+        </div>
+      </div>
+
+      <div id="rest-timer-card" class="card">
+        <div class="card-header-row">
+          <h2>Rest Timer</h2>
+          <span id="timer-status" class="timer-status">Ready</span>
+        </div>
+        <div id="timer-display" class="timer-display">00:00</div>
+        <div class="timer-presets">
+          <button class="btn btn-soft btn-sm" type="button" data-timer-sec="60">60s</button>
+          <button class="btn btn-soft btn-sm" type="button" data-timer-sec="90">90s</button>
+          <button class="btn btn-soft btn-sm" type="button" data-timer-sec="120">120s</button>
+          <button class="btn btn-soft btn-sm" type="button" data-timer-sec="180">180s</button>
+        </div>
+        <div class="timer-controls">
+          <button id="btn-timer-pause" class="btn btn-outline btn-sm" type="button">Pause</button>
+          <button id="btn-timer-reset" class="btn btn-outline btn-sm" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div id="exercise-list-container"></div>
+
+      <div id="exercise-weekly-card" class="card"></div>
+    </section>
+
+    <!-- TAB 3: EXPENSES -->
+    <section id="tab-expenses" class="tab-panel hidden" aria-label="Expenses">
+      <div id="recurring-prompt-banner" class="card banner-warn hidden"></div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Quick Add Expense</h2>
+          <button id="btn-open-recurring" class="btn btn-outline btn-sm" type="button">Recurring</button>
+        </div>
+        <form id="expense-quick-form" class="stack-sm mt-8">
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="exp-amount">Amount (Rs)</label>
+              <input id="exp-amount" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="0" required>
+            </div>
+            <div>
+              <label class="field-label" for="exp-date">Date</label>
+              <input id="exp-date" class="input" type="date" required>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="exp-title">Title</label>
+            <input id="exp-title" class="input" type="text" placeholder="e.g. Milk & eggs, Petrol, Electricity bill" required>
+          </div>
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="exp-category">Category</label>
+              <select id="exp-category" class="input"></select>
+            </div>
+            <div>
+              <label class="field-label" for="exp-payment">Payment</label>
+              <select id="exp-payment" class="input"></select>
+            </div>
+          </div>
+          <div class="row-2 align-end">
+            <div>
+              <span class="field-label">Type</span>
+              <div class="segmented" id="exp-type-toggle">
+                <button type="button" class="seg-btn active" data-essential="true">Essential</button>
+                <button type="button" class="seg-btn" data-essential="false">Optional</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="exp-note">Note (optional)</label>
+              <input id="exp-note" class="input" type="text" placeholder="Short note">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Add Expense</button>
+        </form>
+      </div>
+
+      <div id="expense-summary-grid" class="summary-grid-4"></div>
+      <div id="expense-budget-card" class="card hidden"></div>
+      <div id="expense-insights-card" class="card"></div>
+      <div id="expense-categories-card" class="card"></div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Expenses List</h2>
+          <input id="exp-month-filter" class="input input-compact" type="month" aria-label="Filter month">
+        </div>
+        <div class="row-2 mt-8">
+          <input id="exp-search-input" class="input" type="search" placeholder="Search title or note...">
+          <select id="exp-cat-filter" class="input" aria-label="Filter by category"></select>
+        </div>
+        <div id="expense-list-container" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PROFILE -->
+    <section id="tab-profile" class="tab-panel hidden" aria-label="Profile">
+      <div id="profile-hero-card" class="card"></div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Appearance</h2>
+          <span id="profile-theme-label" class="pill">Mountain</span>
+        </div>
+        <div id="profile-theme-grid" class="theme-picker-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Log Weight</h2>
+          <span class="muted small">Track anytime</span>
+        </div>
+        <form id="weight-log-form" class="stack-sm mt-8">
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="weight-val-input">Weight (kg)</label>
+              <input id="weight-val-input" class="input" type="number" inputmode="decimal" min="20" max="350" step="0.1" placeholder="e.g. 74.5" required>
+            </div>
+            <div>
+              <label class="field-label" for="weight-date-input">Date</label>
+              <input id="weight-date-input" class="input" type="date" required>
+            </div>
+          </div>
+          <div class="row-2 align-end">
+            <div>
+              <label class="field-label" for="weight-note-input">Note (optional)</label>
+              <input id="weight-note-input" class="input" type="text" placeholder="e.g. Morning fasted">
+            </div>
+            <button class="btn btn-primary" type="submit">Log Weight</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="weight-chart-card" class="card"></div>
+      <div id="weight-history-card" class="card"></div>
+    </section>
+  </main>
+
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" type="button" data-nav="home">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 10.5L12 3.5l8.5 7"></path>
+          <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="diet">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3c2.5 3 5 5.6 5 9a5 5 0 1 1-10 0c0-3.4 2.5-6 5-9z"></path>
+          <path d="M12 12v5"></path>
+        </svg>
+        <span>Nutrition</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="exercise">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="8.5" width="3.5" height="7" rx="1.2"></rect>
+          <rect x="18" y="8.5" width="3.5" height="7" rx="1.2"></rect>
+          <rect x="6" y="6.5" width="2.5" height="11" rx="1"></rect>
+          <rect x="15.5" y="6.5" width="2.5" height="11" rx="1"></rect>
+          <line x1="8.5" y1="12" x2="15.5" y2="12"></line>
+        </svg>
+        <span>Training</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="expenses">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="3"></rect>
+          <line x1="2.5" y1="10" x2="21.5" y2="10"></line>
+          <circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"></circle>
+        </svg>
+        <span>Expenses</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="profile">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="9.5" r="2.8"></circle>
+          <path d="M7 18.2a6 6 0 0 1 10 0"></path>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- FIRST SETUP MODAL -->
+  <div id="modal-setup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="setup-title">Welcome to My Daily Tracker</h2>
+      </div>
+      <p class="muted">Optional targets. Leave blank if you only want to track totals. Everything stays private on your phone.</p>
+      <form id="setup-form" class="stack-sm mt-12">
+        <div>
+          <label class="field-label" for="setup-cal">Daily Calorie Target (kcal, optional)</label>
+          <input id="setup-cal" class="input" type="number" min="0" step="10" placeholder="e.g. 2200">
+        </div>
+        <div>
+          <label class="field-label" for="setup-prot">Daily Protein Target (g, optional)</label>
+          <input id="setup-prot" class="input" type="number" min="0" step="1" placeholder="e.g. 120">
+        </div>
+        <div>
+          <label class="field-label" for="setup-budget">Monthly Expense Budget (Rs, optional)</label>
+          <input id="setup-budget" class="input" type="number" min="0" step="100" placeholder="e.g. 60000">
+        </div>
+        <div>
+          <label class="field-label" for="setup-water">Daily Water Goal (ml, optional)</label>
+          <input id="setup-water" class="input" type="number" min="0" step="100" placeholder="e.g. 2500">
+        </div>
+        <div class="row-2 mt-8">
+          <button id="btn-setup-skip" class="btn btn-outline" type="button">Skip for now</button>
+          <button class="btn btn-primary" type="submit">Save &amp; Start</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT FOOD MODAL -->
+  <div id="modal-food" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="food-modal-title">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h2 id="food-modal-title">Add Food</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-food" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="food-picker-view">
+        <div class="row-2 mb-8">
+          <select id="food-meal-select" class="input" aria-label="Meal">
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch">Lunch</option>
+            <option value="Dinner">Dinner</option>
+            <option value="Snacks">Snacks</option>
+          </select>
+          <button id="btn-food-new-custom" class="btn btn-soft" type="button">+ Custom Food</button>
+        </div>
+        <input id="food-search-input" class="input" type="search" placeholder="Search foods (e.g. orange, kinu, roti, egg)...">
+        <div class="subtabs mt-8" id="food-list-tabs">
+          <button type="button" class="subtab active" data-food-tab="all">All Foods</button>
+          <button type="button" class="subtab" data-food-tab="recent">Recent</button>
+          <button type="button" class="subtab" data-food-tab="frequent">Frequent</button>
+          <button type="button" class="subtab" data-food-tab="custom">Custom</button>
+        </div>
+        <div id="food-search-results" class="picker-list mt-8"></div>
+      </div>
+
+      <div id="food-detail-view" class="hidden">
+        <div class="selected-food-banner">
+          <div>
+            <strong id="selected-food-name">Food Name</strong>
+            <div id="selected-food-per100" class="muted small"></div>
+          </div>
+          <button id="btn-change-food" class="btn btn-outline btn-sm" type="button">Change</button>
+        </div>
+
+        <div class="row-2 mt-8">
+          <div>
+            <label class="field-label" for="entry-meal-select">Meal</label>
+            <select id="entry-meal-select" class="input">
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Dinner">Dinner</option>
+              <option value="Snacks">Snacks</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="entry-time-input">Time</label>
+            <input id="entry-time-input" class="input" type="time">
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <span class="field-label">Quantity Method</span>
+          <div class="segmented" id="qty-method-toggle">
+            <button type="button" class="seg-btn active" data-qty-method="grams">Grams</button>
+            <button type="button" class="seg-btn" data-qty-method="pieces">Pieces</button>
+            <button type="button" class="seg-btn" data-qty-method="peel">Before Peeling</button>
+          </div>
+        </div>
+
+        <div id="qty-panel-grams" class="mt-8">
+          <label class="field-label" for="qty-grams-input">Edible Grams Eaten (g)</label>
+          <input id="qty-grams-input" class="input" type="number" inputmode="decimal" min="0" step="any">
+          <div class="chip-row mt-8" id="quick-grams-pills">
+            <button type="button" class="chip" data-set-grams="50">50g</button>
+            <button type="button" class="chip" data-set-grams="100">100g</button>
+            <button type="button" class="chip" data-set-grams="150">150g</button>
+            <button type="button" class="chip" data-set-grams="200">200g</button>
+            <button type="button" class="chip" data-set-grams="250">250g</button>
+          </div>
+        </div>
+
+        <div id="qty-panel-pieces" class="mt-8 hidden">
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="qty-pieces-count">Pieces</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="btn-piece-minus" aria-label="Decrease pieces">&minus;</button>
+                <input id="qty-pieces-count" class="input stepper-input" type="number" inputmode="decimal" min="0" step="0.5" value="1">
+                <button type="button" class="stepper-btn" id="btn-piece-plus" aria-label="Increase pieces">+</button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="qty-pieces-grams">Grams per Piece</label>
+              <input id="qty-pieces-grams" class="input" type="number" inputmode="decimal" min="0" step="any">
+            </div>
+          </div>
+          <div class="chip-row mt-8" id="quick-pieces-pills">
+            <button type="button" class="chip" data-set-pieces="1">1</button>
+            <button type="button" class="chip" data-set-pieces="2">2</button>
+            <button type="button" class="chip" data-set-pieces="3">3</button>
+            <button type="button" class="chip" data-set-pieces="4">4</button>
+            <button type="button" class="chip" data-set-pieces="6">6</button>
+          </div>
+        </div>
+
+        <div id="qty-panel-peel" class="stack-sm mt-8 hidden">
+          <div class="row-2">
+            <div>
+              <label class="field-label" for="qty-whole-grams">Whole Weight Before Peeling (g)</label>
+              <input id="qty-whole-grams" class="input" type="number" inputmode="decimal" min="0" step="any">
+            </div>
+            <div>
+              <label class="field-label" for="qty-yield-pct">Edible Yield (%)</label>
+              <input id="qty-yield-pct" class="input" type="number" inputmode="decimal" min="1" max="100" step="1">
+            </div>
+          </div>
+          <div id="peel-formula-box" class="formula-box"></div>
+          <div>
+            <label class="field-label" for="qty-edible-override">Override Edible Grams (optional)</label>
+            <input id="qty-edible-override" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="Leave blank to use formula above">
+          </div>
+        </div>
+
+        <div id="raw-cooked-wrap" class="mt-8">
+          <label class="field-label" for="entry-state-select">Preparation State</label>
+          <select id="entry-state-select" class="input">
+            <option value="As listed">As listed</option>
+            <option value="Cooked">Cooked</option>
+            <option value="Raw">Raw</option>
+          </select>
+        </div>
+
+        <div class="mt-8">
+          <label class="field-label" for="entry-note-input">Note (optional)</label>
+          <input id="entry-note-input" class="input" type="text" placeholder="e.g. homemade, less oil">
+        </div>
+
+        <div id="food-calc-preview" class="calc-preview mt-12"></div>
+
+        <div class="stack-sm mt-12">
+          <button id="btn-save-food-entry" class="btn btn-primary btn-full" type="button">Save Entry</button>
+          <div id="food-edit-actions" class="row-2 hidden">
+            <button id="btn-copy-food-today" class="btn btn-soft" type="button">Copy to Today</button>
+            <button id="btn-delete-food-entry" class="btn btn-danger" type="button">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM FOOD MODAL -->
+  <div id="modal-custom-food" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-food-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="custom-food-title">Save Custom Food</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-custom-food" aria-label="Close">&times;</button>
+      </div>
+      <form id="custom-food-form" class="stack-sm">
+        <div>
+          <label class="field-label" for="cf-name">Food Name</label>
+          <input id="cf-name" class="input" type="text" placeholder="e.g. Homemade Paratha" required>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="cf-kcal">Calories / 100g</label>
+            <input id="cf-kcal" class="input" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+          <div>
+            <label class="field-label" for="cf-prot">Protein (g) / 100g</label>
+            <input id="cf-prot" class="input" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+        </div>
+        <div class="row-3">
+          <div>
+            <label class="field-label" for="cf-carbs">Carbs / 100g</label>
+            <input id="cf-carbs" class="input" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+          <div>
+            <label class="field-label" for="cf-fat">Fat / 100g</label>
+            <input id="cf-fat" class="input" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+          <div>
+            <label class="field-label" for="cf-fiber">Fiber / 100g</label>
+            <input id="cf-fiber" class="input" type="number" inputmode="decimal" min="0" step="any" value="0">
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="cf-serving">Default Serving / Piece (g)</label>
+            <input id="cf-serving" class="input" type="number" inputmode="decimal" min="1" step="any" value="100" required>
+          </div>
+          <div>
+            <label class="field-label" for="cf-yield">Edible Yield (%)</label>
+            <input id="cf-yield" class="input" type="number" inputmode="decimal" min="1" max="100" step="1" value="100" required>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full mt-8" type="submit">Save Custom Food</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REPEAT YESTERDAY MEAL MODAL -->
+  <div id="modal-repeat-meal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Repeat Yesterday Meal</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-repeat-meal" aria-label="Close">&times;</button>
+      </div>
+      <div id="repeat-meal-body" class="stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- ADD EXERCISE MODAL -->
+  <div id="modal-exercise" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ex-modal-title">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h2 id="ex-modal-title">Add Exercise</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-exercise" aria-label="Close">&times;</button>
+      </div>
+      <input id="exercise-search-input" class="input" type="search" placeholder="Search built-in exercises...">
+      <div id="exercise-picker-list" class="picker-list mt-8"></div>
+      <div class="divider-label">Or add custom exercise</div>
+      <form id="custom-exercise-form" class="stack-sm">
+        <div class="row-2">
+          <input id="custom-ex-name" class="input" type="text" placeholder="Exercise name" required>
+          <select id="custom-ex-mode" class="input" aria-label="Exercise type">
+            <option value="strength">Strength (kg &amp; reps)</option>
+            <option value="bodyweight">Bodyweight (reps / sec)</option>
+            <option value="cardio">Cardio (min / km / steps)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Add Custom Exercise</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- WORKOUT TEMPLATES MODAL -->
+  <div id="modal-templates" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Workout Templates</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-templates" aria-label="Close">&times;</button>
+      </div>
+      <div id="templates-list" class="stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- EDIT EXPENSE MODAL -->
+  <div id="modal-expense-edit" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>Edit Expense</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-expense-edit" aria-label="Close">&times;</button>
+      </div>
+      <form id="expense-edit-form" class="stack-sm">
+        <input type="hidden" id="edit-exp-id">
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="edit-exp-amount">Amount (Rs)</label>
+            <input id="edit-exp-amount" class="input" type="number" inputmode="decimal" min="0" step="any" required>
+          </div>
+          <div>
+            <label class="field-label" for="edit-exp-date">Date</label>
+            <input id="edit-exp-date" class="input" type="date" required>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="edit-exp-title">Title</label>
+          <input id="edit-exp-title" class="input" type="text" required>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="edit-exp-category">Category</label>
+            <select id="edit-exp-category" class="input"></select>
+          </div>
+          <div>
+            <label class="field-label" for="edit-exp-payment">Payment</label>
+            <select id="edit-exp-payment" class="input"></select>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Type</span>
+          <div class="segmented" id="edit-exp-type-toggle">
+            <button type="button" class="seg-btn active" data-essential="true">Essential</button>
+            <button type="button" class="seg-btn" data-essential="false">Optional</button>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="edit-exp-note">Note</label>
+          <input id="edit-exp-note" class="input" type="text">
+        </div>
+        <div class="row-2 mt-8">
+          <button id="btn-delete-expense" class="btn btn-danger" type="button">Delete</button>
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- RECURRING EXPENSES MODAL -->
+  <div id="modal-recurring" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h2>Recurring Expenses</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-recurring" aria-label="Close">&times;</button>
+      </div>
+      <form id="recurring-form" class="stack-sm">
+        <div class="row-2">
+          <input id="rec-title" class="input" type="text" placeholder="Title (e.g. Internet bill)" required>
+          <input id="rec-amount" class="input" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount (Rs)" required>
+        </div>
+        <div class="row-3">
+          <select id="rec-category" class="input" aria-label="Category"></select>
+          <input id="rec-day" class="input" type="number" min="1" max="31" value="1" placeholder="Day" aria-label="Day of month" required>
+          <select id="rec-active" class="input" aria-label="Status">
+            <option value="true">Active</option>
+            <option value="false">Paused</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">+ Add Recurring Item</button>
+      </form>
+      <div id="recurring-list" class="stack-sm mt-12"></div>
+    </div>
+  </div>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div id="modal-profile" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h2 id="profile-modal-title">Edit Profile</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-profile" aria-label="Close">&times;</button>
+      </div>
+      <form id="profile-form" class="stack-sm">
+        <div>
+          <label class="field-label" for="prof-name">Display Name</label>
+          <input id="prof-name" class="input" type="text" placeholder="Your name">
+        </div>
+        <div>
+          <label class="field-label" for="prof-bio">Bio / Personal Focus</label>
+          <input id="prof-bio" class="input" type="text" placeholder="e.g. Building lean strength &amp; daily discipline">
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="prof-age">Age (years)</label>
+            <input id="prof-age" class="input" type="number" inputmode="numeric" min="10" max="120" step="1" placeholder="e.g. 25">
+          </div>
+          <div>
+            <label class="field-label" for="prof-height">Height (cm)</label>
+            <input id="prof-height" class="input" type="number" inputmode="decimal" min="90" max="250" step="0.5" placeholder="e.g. 178">
+          </div>
+        </div>
+        <div id="prof-height-helper" class="muted small"></div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="prof-goal-weight">Goal Weight (kg, optional)</label>
+            <input id="prof-goal-weight" class="input" type="number" inputmode="decimal" min="25" max="300" step="0.1" placeholder="e.g. 72.0">
+          </div>
+          <div>
+            <label class="field-label" for="prof-gender">Gender (optional)</label>
+            <select id="prof-gender" class="input">
+              <option value="">Prefer not to say</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="prof-activity">Activity Level (optional)</label>
+          <select id="prof-activity" class="input">
+            <option value="">Not set</option>
+            <option value="Sedentary">Sedentary</option>
+            <option value="Lightly Active">Lightly Active</option>
+            <option value="Moderately Active">Moderately Active</option>
+            <option value="Very Active">Very Active</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full mt-8" type="submit">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- THEME PICKER MODAL -->
+  <div id="modal-theme" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="theme-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="theme-modal-title">Choose Theme</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-theme" aria-label="Close">&times;</button>
+      </div>
+      <p class="muted small">Applies immediately across every screen and saves offline.</p>
+      <div id="modal-theme-grid" class="theme-picker-grid mt-12"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet modal-tall">
+      <div class="modal-header">
+        <h2 id="settings-title">Settings &amp; Data</h2>
+        <button class="btn-close" type="button" data-close-modal="modal-settings" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="settings-group" style="border-top:none;padding-top:0;">
+        <h3 class="section-sub">Exclusive Themes</h3>
+        <p class="muted small">Full wallpaper, glass surfaces, and color palette.</p>
+        <div id="settings-theme-grid" class="theme-picker-grid"></div>
+      </div>
+
+      <form id="settings-targets-form" class="stack-sm settings-group mt-16">
+        <h3 class="section-sub">Targets &amp; Monthly Budget (Optional)</h3>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="set-cal">Calories (kcal)</label>
+            <input id="set-cal" class="input" type="number" min="0" step="10" placeholder="None">
+          </div>
+          <div>
+            <label class="field-label" for="set-prot">Protein (g)</label>
+            <input id="set-prot" class="input" type="number" min="0" step="1" placeholder="None">
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-label" for="set-budget">Monthly Budget (Rs)</label>
+            <input id="set-budget" class="input" type="number" min="0" step="100" placeholder="None">
+          </div>
+          <div>
+            <label class="field-label" for="set-water">Water Goal (ml)</label>
+            <input id="set-water" class="input" type="number" min="0" step="100" placeholder="None">
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit">Save Targets</button>
+      </form>
+
+      <div class="settings-group mt-16">
+        <h3 class="section-sub">Backup &amp; Restore</h3>
+        <p class="muted small">All entries are stored locally in your phone browser (IndexedDB). Nothing is uploaded.</p>
+        <div class="row-2 mt-8">
+          <button id="btn-export-json" class="btn btn-soft" type="button">Export JSON Backup</button>
+          <label class="btn btn-soft file-btn">
+            Import JSON Backup
+            <input id="input-import-json" type="file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group mt-16">
+        <h3 class="section-sub">Export CSV</h3>
+        <div class="row-2 mt-8">
+          <button id="btn-export-diet-csv" class="btn btn-outline btn-sm" type="button">Diet CSV</button>
+          <button id="btn-export-exercise-csv" class="btn btn-outline btn-sm" type="button">Exercise CSV</button>
+          <button id="btn-export-expenses-csv" class="btn btn-outline btn-sm" type="button">Expenses CSV</button>
+          <button id="btn-export-weight-csv" class="btn btn-outline btn-sm" type="button">Weight CSV</button>
+        </div>
+      </div>
+
+      <div class="settings-group mt-16">
+        <h3 class="section-sub">Sample Data</h3>
+        <p class="muted small">Sample items are marked separately so you can try the app and remove them without losing your own entries.</p>
+        <div class="row-2 mt-8">
+          <button id="btn-load-sample" class="btn btn-soft" type="button">Load Sample Data</button>
+          <button id="btn-delete-sample" class="btn btn-outline" type="button">Delete Sample Data</button>
+        </div>
+      </div>
+
+      <div class="settings-group danger-zone mt-16">
+        <h3 class="section-sub">Danger Zone</h3>
+        <button id="btn-delete-all" class="btn btn-danger btn-full mt-8" type="button">Delete All My Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="modal-confirm" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="confirm-title">Confirm</h2>
+      </div>
+      <p id="confirm-message" class="muted"></p>
+      <div id="confirm-input-wrap" class="hidden mt-8">
+        <label class="field-label" id="confirm-input-label" for="confirm-text-input">Type DELETE to confirm</label>
+        <input id="confirm-text-input" class="input" type="text" autocomplete="off">
+      </div>
+      <div class="row-2 mt-12">
+        <button id="btn-confirm-cancel" class="btn btn-outline" type="button">Cancel</button>
+        <button id="btn-confirm-ok" class="btn btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button id="toast-undo" class="toast-undo hidden" type="button">Undo</button>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
